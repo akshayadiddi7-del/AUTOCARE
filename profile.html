@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | AUTOCARE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #1d2939;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #101d35;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #38bdf8;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #667085;
+}
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    max-width: 850px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eaecf0;
+}
+
+.avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.profile-top h2 {
+    margin-bottom: 8px;
+}
+
+.profile-top p {
+    color: #667085;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #2563eb;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.save-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #1d4ed8;
+}
+
+.reset-btn {
+    background: #e5e7eb;
+    color: #344054;
+    margin-left: 10px;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">AUTOCARE</div>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="vehicles.html">My Vehicles</a>
+    <a href="booking.html">Book Service</a>
+    <a href="mechanics.html">Mechanics</a>
+    <a href="payment.html">Payment</a>
+    <a href="profile.html" class="active">Profile Settings</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>My Profile 👤</h1>
+        <p>View and update your personal information.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-top">
+            <div class="avatar" id="avatar">U</div>
+
+            <div>
+                <h2 id="displayName">Customer</h2>
+                <p>Registered AUTOCARE Customer</p>
+            </div>
+        </div>
+
+        <form id="profileForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="address">Address</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">New Password</label>
+                    <input type="password" id="password"
+                    placeholder="Enter new password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword"
+                    placeholder="Confirm new password">
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <button type="reset" class="reset-btn">
+                Reset
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentUser = JSON.parse(
+    localStorage.getItem("auto_current")
+);
+
+if (!currentUser) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const addressInput = document.getElementById("address");
+
+function loadProfile() {
+
+    nameInput.value = currentUser.name || "";
+    emailInput.value = currentUser.email || "";
+    phoneInput.value = currentUser.phone || "";
+    addressInput.value = currentUser.address || "";
+
+    document.getElementById("displayName").textContent =
+        currentUser.name || "Customer";
+
+    document.getElementById("avatar").textContent =
+        (currentUser.name || "U").charAt(0).toUpperCase();
+}
+
+loadProfile();
+
+document.getElementById("profileForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim().toLowerCase();
+    const phone = phoneInput.value.trim();
+    const address = addressInput.value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (!name || !email || !phone || !address) {
+        alert("Please fill all required fields!");
+        return;
+    }
+
+    if (password || confirmPassword) {
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("Password must contain at least 6 characters!");
+            return;
+        }
+    }
+
+    let users = JSON.parse(
+        localStorage.getItem("auto_users")
+    ) || [];
+
+    const duplicate = users.some(user =>
+        user.email.toLowerCase() === email &&
+        user.email.toLowerCase() !==
+        currentUser.email.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert("This email is already registered!");
+        return;
+    }
+
+    const updatedUser = {
+        ...currentUser,
+        name: name,
+        email: email,
+        phone: phone,
+        address: address
+    };
+
+    if (password) {
+        updatedUser.password = password;
+    }
+
+    const userIndex = users.findIndex(user =>
+        user.email.toLowerCase() ===
+        currentUser.email.toLowerCase()
+    );
+
+    if (userIndex === -1) {
+        alert("User account not found. Please register again.");
+        return;
+    }
+
+    users[userIndex] = updatedUser;
+
+    localStorage.setItem(
+        "auto_users",
+        JSON.stringify(users)
+    );
+
+    localStorage.setItem(
+        "auto_current",
+        JSON.stringify(updatedUser)
+    );
+
+    currentUser = updatedUser;
+
+    document.getElementById("password").value = "";
+    document.getElementById("confirmPassword").value = "";
+
+    loadProfile();
+
+    alert("Profile updated successfully!");
+
+});
+
+function logout() {
+    localStorage.removeItem("auto_current");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

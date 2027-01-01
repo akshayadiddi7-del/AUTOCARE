@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | AUTOCARE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #1d2939;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #101d35;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #38bdf8;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #667085;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.summary-card h3 {
+    color: #667085;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    color: #2563eb;
+}
+
+.payment-box,
+.history-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.payment-box h2,
+.history-box h2 {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    background: white;
+}
+
+.amount {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #98a2b3;
+    cursor: not-allowed;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #eaecf0;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    color: #344054;
+}
+
+.paid {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.pending {
+    color: #b45309;
+    background: #fef3c7;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.empty {
+    color: #667085;
+    padding: 15px 0;
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">AUTOCARE</div>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="vehicles.html">My Vehicles</a>
+    <a href="booking.html">Book Service</a>
+    <a href="mechanics.html">Mechanics</a>
+    <a href="payment.html" class="active">Payment</a>
+    <a href="profile.html">Profile Settings</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>Payment Management 💳</h1>
+        <p>Manage your vehicle service payments.</p>
+    </div>
+
+    <div class="summary">
+
+        <div class="summary-card">
+            <h3>Total Payments</h3>
+            <h2 id="totalPayments">₹0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Paid Amount</h3>
+            <h2 id="paidAmount">₹0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Pending Amount</h3>
+            <h2 id="pendingAmount">₹0</h2>
+        </div>
+
+    </div>
+
+    <div class="payment-box">
+
+        <h2>Make a Payment</h2>
+
+        <label for="bookingSelect">Select Service Booking</label>
+        <select id="bookingSelect" onchange="updateAmount()">
+            <option value="">-- Select Booking --</option>
+        </select>
+
+        <div class="amount">
+            Amount: <span id="amount">₹0</span>
+        </div>
+
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod">
+            <option value="UPI">UPI</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Cash">Cash</option>
+        </select>
+
+        <button id="payButton" onclick="makePayment()">
+            Pay Now
+        </button>
+
+        <p class="empty">
+            Demo only: this records a simulated payment. No real money is transferred.
+        </p>
+
+    </div>
+
+    <div class="history-box">
+
+        <h2>Payment History</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Vehicle</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentHistory"></tbody>
+            </table>
+        </div>
+
+        <p class="empty" id="emptyHistory">
+            No payment records available.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+const currentUser = JSON.parse(
+    localStorage.getItem("auto_current")
+);
+
+if (!currentUser) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+
+let bookings = JSON.parse(
+    localStorage.getItem("auto_bookings")
+) || [];
+
+let payments = JSON.parse(
+    localStorage.getItem("auto_payments")
+) || [];
+
+function getUserBookings() {
+    return bookings.filter(
+        booking => booking.email === currentUser.email
+    );
+}
+
+function getUserPayments() {
+    return payments.filter(
+        payment => payment.email === currentUser.email
+    );
+}
+
+function loadBookings() {
+    const select = document.getElementById("bookingSelect");
+    const userBookings = getUserBookings();
+    const userPayments = getUserPayments();
+
+    select.innerHTML = '<option value="">-- Select Booking --</option>';
+
+    userBookings.forEach(booking => {
+
+        const alreadyPaid = userPayments.some(
+            payment => payment.bookingId === booking.id
+        );
+
+        if (alreadyPaid) return;
+
+        const option = document.createElement("option");
+
+        option.value = booking.id;
+        option.textContent =
+            booking.service + " - " +
+            booking.vehicle + " (₹" + booking.price + ")";
+
+        select.appendChild(option);
+    });
+
+    updateAmount();
+}
+
+function updateAmount() {
+    const bookingId =
+        document.getElementById("bookingSelect").value;
+
+    const booking = getUserBookings().find(
+        item => String(item.id) === String(bookingId)
+    );
+
+    document.getElementById("amount").textContent =
+        booking ? "₹" + booking.price : "₹0";
+
+    document.getElementById("payButton").disabled = !booking;
+}
+
+function makePayment() {
+
+    const bookingId =
+        document.getElementById("bookingSelect").value;
+
+    const booking = getUserBookings().find(
+        item => String(item.id) === String(bookingId)
+    );
+
+    if (!booking) {
+        alert("Please select a booking!");
+        return;
+    }
+
+    const alreadyPaid = getUserPayments().some(
+        payment => payment.bookingId === booking.id
+    );
+
+    if (alreadyPaid) {
+        alert("This booking has already been paid!");
+        loadBookings();
+        return;
+    }
+
+    const method =
+        document.getElementById("paymentMethod").value;
+
+    const payment = {
+        id: Date.now(),
+        bookingId: booking.id,
+        email: currentUser.email,
+        service: booking.service,
+        vehicle: booking.vehicle,
+        amount: Number(booking.price),
+        method: method,
+        date: new Date().toLocaleDateString(),
+        status: "Paid"
+    };
+
+    payments.push(payment);
+
+    localStorage.setItem(
+        "auto_payments",
+        JSON.stringify(payments)
+    );
+
+    // Update booking status
+    bookings = bookings.map(item => {
+        if (item.id === booking.id) {
+            return {
+                ...item,
+                status: "Paid"
+            };
+        }
+        return item;
+    });
+
+    localStorage.setItem(
+        "auto_bookings",
+        JSON.stringify(bookings)
+    );
+
+    alert("Demo payment recorded successfully!");
+
+    loadBookings();
+    loadHistory();
+    loadSummary();
+}
+
+function loadHistory() {
+
+    const history =
+        document.getElementById("paymentHistory");
+
+    const userPayments = getUserPayments();
+
+    history.innerHTML = "";
+
+    document.getElementById("emptyHistory").style.display =
+        userPayments.length === 0 ? "block" : "none";
+
+    userPayments.forEach(payment => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${payment.service}</td>
+            <td>${payment.vehicle}</td>
+            <td>₹${payment.amount}</td>
+            <td>${payment.method}</td>
+            <td><span class="paid">Paid</span></td>
+        `;
+
+        history.appendChild(row);
+    });
+}
+
+function loadSummary() {
+
+    const userPayments = getUserPayments();
+    const userBookings = getUserBookings();
+
+    const paid = userPayments.reduce(
+        (sum, payment) => sum + Number(payment.amount), 0
+    );
+
+    const pending = userBookings.reduce(
+        (sum, booking) => {
+            const isPaid = userPayments.some(
+                payment => payment.bookingId === booking.id
+            );
+
+            return sum + (isPaid ? 0 : Number(booking.price));
+        }, 0
+    );
+
+    document.getElementById("totalPayments").textContent =
+        "₹" + (paid + pending);
+
+    document.getElementById("paidAmount").textContent =
+        "₹" + paid;
+
+    document.getElementById("pendingAmount").textContent =
+        "₹" + pending;
+}
+
+function logout() {
+    localStorage.removeItem("auto_current");
+    window.location.href = "login.html";
+}
+
+loadBookings();
+loadHistory();
+loadSummary();
+</script>
+
+</body>
+</html>

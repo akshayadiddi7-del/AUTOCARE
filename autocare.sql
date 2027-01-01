@@ -1,0 +1,6 @@
+
+CREATE DATABASE autocare;
+
+USE autocare;
+
+SHOW DATABASES;

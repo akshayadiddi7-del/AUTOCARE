@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanics | AUTOCARE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #1d2939;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #101d35;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #38bdf8;
+}
+
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+}
+
+.header p {
+    color: #667085;
+    margin-top: 8px;
+}
+
+.search {
+    width: 280px;
+    max-width: 100%;
+    padding: 13px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #2563eb;
+}
+
+.mechanic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    background: #e0e7ff;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.speciality {
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.details {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.busy {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.no-results {
+    display: none;
+    margin-top: 25px;
+    color: #667085;
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">AUTOCARE</div>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="vehicles.html">My Vehicles</a>
+    <a href="booking.html">Book Service</a>
+    <a href="mechanics.html" class="active">Mechanics</a>
+    <a href="payment.html">Payment</a>
+    <a href="profile.html">Profile Settings</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Our Mechanics 🔧</h1>
+            <p>Meet our experienced vehicle service professionals.</p>
+        </div>
+
+        <input
+            type="text"
+            class="search"
+            id="search"
+            placeholder="Search mechanics..."
+            oninput="searchMechanics()"
+        >
+    </div>
+
+    <div class="mechanic-grid" id="mechanicGrid">
+
+        <div class="card">
+            <img class="avatar"
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300"
+            alt="Mechanic profile">
+
+            <h3>Rahul Sharma</h3>
+            <div class="speciality">Engine Specialist</div>
+
+            <div class="details">
+                Experience: 8 Years<br>
+                Contact: 9876543210<br>
+                Expertise: Engine Repair
+            </div>
+
+            <span class="status available">Available</span>
+        </div>
+
+        <div class="card">
+            <img class="avatar"
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300"
+            alt="Mechanic profile">
+
+            <h3>Arjun Kumar</h3>
+            <div class="speciality">Electrical Specialist</div>
+
+            <div class="details">
+                Experience: 6 Years<br>
+                Contact: 9876543211<br>
+                Expertise: Battery & Wiring
+            </div>
+
+            <span class="status busy">Busy</span>
+        </div>
+
+        <div class="card">
+            <img class="avatar"
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300"
+            alt="Mechanic profile">
+
+            <h3>Vikram Reddy</h3>
+            <div class="speciality">Brake Specialist</div>
+
+            <div class="details">
+                Experience: 5 Years<br>
+                Contact: 9876543212<br>
+                Expertise: Brake Inspection
+            </div>
+
+            <span class="status available">Available</span>
+        </div>
+
+        <div class="card">
+            <img class="avatar"
+            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300"
+            alt="Mechanic profile">
+
+            <h3>Manoj Patel</h3>
+            <div class="speciality">AC Specialist</div>
+
+            <div class="details">
+                Experience: 7 Years<br>
+                Contact: 9876543213<br>
+                Expertise: Car AC Service
+            </div>
+
+            <span class="status available">Available</span>
+        </div>
+
+    </div>
+
+    <p class="no-results" id="noResults">
+        No mechanics found. Try another search.
+    </p>
+
+</div>
+
+<script>
+const currentUser = JSON.parse(
+    localStorage.getItem("auto_current")
+);
+
+if (!currentUser) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+
+function searchMechanics() {
+    const searchText = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const cards = document.querySelectorAll(".card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const matches = card.innerText
+            .toLowerCase()
+            .includes(searchText);
+
+        card.style.display = matches ? "block" : "none";
+
+        if (matches) visibleCount++;
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+function logout() {
+    localStorage.removeItem("auto_current");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

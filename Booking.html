@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoCare | Book Service</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #0b192b;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #29a9ff;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo span { color: white; }
+
+.menu-title {
+    color: #8295aa;
+    font-size: 11px;
+    margin: 20px 15px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c3d0df;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.sidebar a i { width: 25px; }
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #168fe5;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 24px;
+    color: #102239;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 9px;
+}
+
+.user-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #168fe5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.page-header {
+    background: linear-gradient(120deg, #0b192b, #167ac1);
+    padding: 28px;
+    border-radius: 13px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #d0e6f8;
+    font-size: 13px;
+}
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.form-section,
+.summary-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.form-section h3,
+.summary-section h3 {
+    margin-bottom: 22px;
+    font-size: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    outline: none;
+    background: #f8fafc;
+    font-size: 13px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #168fe5;
+}
+
+.price-box {
+    background: #eaf5ff;
+    border: 1px solid #c8e5fc;
+    border-radius: 9px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.price-box p {
+    color: #60758a;
+    font-size: 13px;
+}
+
+.price-box h2 {
+    color: #0873bd;
+    margin-top: 5px;
+    font-size: 27px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: #168fe5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover { background: #0873bd; }
+
+.summary-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8eef4;
+}
+
+.summary-item p {
+    color: #8290a0;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.summary-item strong {
+    font-size: 14px;
+}
+
+.note {
+    background: #f0f8ff;
+    color: #3979a9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media(max-width: 900px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">AUTO<span>CARE.</span></div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="dashboard.html">
+        <i class="fas fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="vehicles.html">
+        <i class="fas fa-car"></i> Vehicles
+    </a>
+
+    <a href="booking.html" class="active">
+        <i class="fas fa-calendar-check"></i> Book Service
+    </a>
+
+    <a href="mechanics.html">
+        <i class="fas fa-user-gear"></i> Mechanics
+    </a>
+
+    <a href="payment.html">
+        <i class="fas fa-credit-card"></i> Payment
+    </a>
+
+    <p class="menu-title">ACCOUNT</p>
+
+    <a href="profile.html">
+        <i class="fas fa-user"></i> Profile Settings
+    </a>
+
+    <a href="#" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h2>Book Vehicle Service</h2>
+
+        <div class="user-info">
+            <div class="user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <strong id="customerName">Customer</strong>
+        </div>
+
+    </div>
+
+    <div class="page-header">
+
+        <h2>Schedule Your Service</h2>
+
+        <p>
+            Choose your vehicle, select the required service
+            and book a convenient appointment.
+        </p>
+
+    </div>
+
+    <div class="booking-container">
+
+        <!-- BOOKING FORM -->
+
+        <div class="form-section">
+
+            <h3>
+                <i class="fas fa-calendar-plus"></i>
+                Booking Details
+            </h3>
+
+            <form id="bookingForm">
+
+                <div class="form-group">
+                    <label>Select Your Vehicle</label>
+                    <select id="vehicle" required>
+                        <option value="">Choose a vehicle</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Service</label>
+                    <select id="service" required>
+                        <option value="">Select service</option>
+                        <option value="General Service">General Service</option>
+                        <option value="Oil Change">Oil Change</option>
+                        <option value="Engine Repair">Engine Repair</option>
+                        <option value="Brake Inspection">Brake Inspection</option>
+                        <option value="AC Service">AC Service</option>
+                        <option value="Full Vehicle Inspection">Full Vehicle Inspection</option>
+                        <option value="Battery Service">Battery Service</option>
+                        <option value="Tyre Replacement">Tyre Replacement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Time</label>
+                    <select id="time" required>
+                        <option value="">Select time</option>
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                        <option>05:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Description</label>
+                    <textarea id="description"
+                    placeholder="Describe any vehicle problems or special requests..."></textarea>
+                </div>
+
+                <div class="price-box">
+                    <p>Estimated Service Price</p>
+                    <h2 id="price">₹0</h2>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-check-circle"></i>
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- BOOKING SUMMARY -->
+
+        <div class="summary-section">
+
+            <h3>
+                <i class="fas fa-clipboard-list"></i>
+                Booking Summary
+            </h3>
+
+            <div class="summary-item">
+                <p>Customer Name</p>
+                <strong id="summaryName">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Selected Vehicle</p>
+                <strong id="summaryVehicle">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Selected Service</p>
+                <strong id="summaryService">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Appointment Date</p>
+                <strong id="summaryDate">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Appointment Time</p>
+                <strong id="summaryTime">-</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Estimated Amount</p>
+                <strong id="summaryPrice" style="color:#168fe5;font-size:22px;">₹0</strong>
+            </div>
+
+            <div class="note">
+                <i class="fas fa-info-circle"></i>
+                Your booking will initially have Pending status.
+                The service centre can confirm your appointment
+                after checking availability.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// CHECK LOGIN
+
+const currentUser = JSON.parse(
+    localStorage.getItem("auto_current") || "null"
+);
+
+if (!currentUser) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+
+// DISPLAY CUSTOMER
+
+if (currentUser) {
+    document.getElementById("customerName").textContent =
+        currentUser.name;
+
+    document.getElementById("summaryName").textContent =
+        currentUser.name;
+}
+
+// LOAD CUSTOMER VEHICLES
+
+let vehicles = JSON.parse(
+    localStorage.getItem("auto_vehicles") || "[]"
+);
+
+const vehicleSelect = document.getElementById("vehicle");
+
+const myVehicles = vehicles.filter(
+    v => v.email === currentUser.email
+);
+
+myVehicles.forEach(vehicle => {
+
+    const option = document.createElement("option");
+
+    option.value = vehicle.registration;
+    option.textContent =
+        vehicle.name + " (" + vehicle.registration + ")";
+
+    vehicleSelect.appendChild(option);
+
+});
+
+// SERVICE PRICES - SAMPLE PROJECT PRICES
+
+const servicePrices = {
+    "General Service": 2500,
+    "Oil Change": 1200,
+    "Engine Repair": 5000,
+    "Brake Inspection": 800,
+    "AC Service": 1800,
+    "Full Vehicle Inspection": 1500,
+    "Battery Service": 1000,
+    "Tyre Replacement": 3000
+};
+
+// UPDATE PRICE
+
+const serviceSelect = document.getElementById("service");
+
+serviceSelect.addEventListener("change", updateSummary);
+
+vehicleSelect.addEventListener("change", updateSummary);
+
+document.getElementById("date")
+.addEventListener("change", updateSummary);
+
+document.getElementById("time")
+.addEventListener("change", updateSummary);
+
+function updateSummary() {
+
+    const selectedService = serviceSelect.value;
+
+    const selectedVehicle =
+        vehicleSelect.options[vehicleSelect.selectedIndex]?.text || "-";
+
+    const selectedDate =
+        document.getElementById("date").value || "-";
+
+    const selectedTime =
+        document.getElementById("time").value || "-";
+
+    const price = servicePrices[selectedService] || 0;
+
+    document.getElementById("price").textContent =
+        "₹" + price.toLocaleString("en-IN");
+
+    document.getElementById("summaryVehicle").textContent =
+        vehicleSelect.value ? selectedVehicle : "-";
+
+    document.getElementById("summaryService").textContent =
+        selectedService || "-";
+
+    document.getElementById("summaryDate").textContent =
+        selectedDate;
+
+    document.getElementById("summaryTime").textContent =
+        selectedTime;
+
+    document.getElementById("summaryPrice").textContent =
+        "₹" + price.toLocaleString("en-IN");
+
+}
+
+// SET MINIMUM APPOINTMENT DATE TO TODAY
+
+const today = new Date();
+const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+document.getElementById("date").min = localToday;
+
+// CONFIRM BOOKING
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!myVehicles.length) {
+        alert("Please register a vehicle before booking a service.");
+        window.location.href = "vehicles.html";
+        return;
+    }
+
+    const selectedService = serviceSelect.value;
+    const selectedVehicle = vehicleSelect.value;
+    const selectedDate = document.getElementById("date").value;
+    const selectedTime = document.getElementById("time").value;
+    const description = document.getElementById("description").value.trim();
+
+    if (!selectedVehicle) {
+        alert("Please select a vehicle.");
+        return;
+    }
+
+    const price = servicePrices[selectedService];
+
+    let bookings = JSON.parse(
+        localStorage.getItem("auto_bookings") || "[]"
+    );
+
+    const booking = {
+        id: "BK" + Date.now(),
+        email: currentUser.email,
+        customer: currentUser.name,
+        vehicle: selectedVehicle,
+        service: selectedService,
+        date: selectedDate,
+        time: selectedTime,
+        description: description,
+        price: price,
+        status: "Pending"
+    };
+
+    bookings.push(booking);
+
+    localStorage.setItem(
+        "auto_bookings",
+        JSON.stringify(bookings)
+    );
+
+    alert(
+        "Service booked successfully!\n" +
+        "Booking ID: " + booking.id +
+        "\nEstimated Price: ₹" + price
+    );
+
+    document.getElementById("bookingForm").reset();
+
+    updateSummary();
+
+});
+
+// LOGOUT
+
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        localStorage.removeItem("auto_current");
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+updateSummary();
+
+</script>
+
+</body>
+</html>
